@@ -37,11 +37,7 @@ public class BorderPaneApplication extends Application {
         textArea.setOnKeyReleased((KeyEvent keyEvent) -> {
             label1.setText("Letters: " + textArea.getLength());
             label2.setText("Words: " + textArea.getText().split(" ").length);
-            label3.setText("Longest word: " + Arrays.stream(textArea.getText().split(" ")).sorted(new Comparator<String>() {
-                public int compare(String a, String b) {
-                    return a.length() + b.length();
-                }
-            }).toArray()[0]);
+            label3.setText("Longest word: " + Arrays.stream(textArea.getText().split(" ")).sorted((String a, String b) -> Integer.compare(b.length(), a.length())).toArray()[0]);
         });
 
         borderPane.setBottom(bottomBar);
